@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { listEmails, getEmail, updateEmail, triggerSync, triagePending, generateDraft, sendEmailReply, getAiProviderStatus } from '../controllers/email.controller';
+const router = Router();
+router.get('/', listEmails);
+router.post('/sync', triggerSync);
+router.post('/triage-pending', triagePending);
+router.get('/ai-provider', getAiProviderStatus);
+router.get('/:id', getEmail);
+router.patch('/:id', updateEmail);
+router.post('/:id/draft', generateDraft);
+router.post('/:id/send', sendEmailReply);
+export default router;
